@@ -8,14 +8,86 @@
 
 
   <title>
-    Pavan Faldu | Flutter, WebRTC & ML Enthusiast • Software Developer
+    Pavan Faldu | SDE II @ VideoSDK.live — Flutter, React Native, React, WebRTC SDK Engineer
   </title>
 
 
-  <meta name="description" content="Pavan Faldu is a Flutter developer passionate about cross-platform apps, real-time communication with WebRTC, and on-device machine learning. Skilled in Firebase, FastAPI, native integration, and plugin development.">
+  <meta name="description" content="Pavan Faldu — Software Development Engineer II at VideoSDK.live (Zujo). Cross-platform WebRTC SDK maintainer across Flutter, React Native, React, and JavaScript. 6 published npm/pub.dev packages. Deep experience with mediasoup, native modules (Kotlin/Swift), react-tracked, MediaPipe/WebGL2, and real-time transport design.">
 
-  <meta name="keywords" content="Pavan Faldu, Flutter Developer, Flutter Web, Dart, Firebase, WebRTC, FastAPI, TFLite, Mobile App Developer, Cross Platform Developer, Flutter Projects, ML Integration, Method Channel, Flutter Native Integration, Software Developer Portfolio, Open Source Flutter, VideoSDK, Real-time Communication" />
+  <meta name="keywords" content="Pavan Faldu, SDE II, Software Development Engineer, VideoSDK, Zujo, WebRTC, mediasoup, React Native, React, JavaScript, TypeScript, Flutter, Dart, Kotlin, Swift, Native Modules, Expo, react-tracked, MediaPipe, WebGL2, PubSub, FastWS, Protobuf, E2EE, FrameCryptor, PiP, Picture-in-Picture, Cross Platform SDK Engineer, Real-time Communication, Voice AI, LLM Agent, Claude Code" />
   <link rel="stylesheet" href="index.css" />
+  <style>
+    /* Resume split-button — matches site --pink (#ff3258) */
+    .resume-menu { position: relative; display: inline-block; margin-top: 1.5rem; }
+
+    .resume-menu__group {
+      display: inline-flex;
+      align-items: stretch;
+    }
+
+    /* Main button — drop the right border so it fuses with the caret half */
+    .resume-menu__main { border-right: 0; }
+
+    /* Caret button — reset native <button> chrome, keep the .btn look, narrower padding */
+    .resume-menu__caret-btn {
+      appearance: none;
+      -webkit-appearance: none;
+      background: transparent;
+      color: inherit;
+      font: inherit;
+      cursor: pointer;
+      padding: 1rem 1.4rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border-left: 1px solid #ff3258;
+    }
+
+    .resume-menu__caret {
+      font-size: 1.1rem;
+      line-height: 1;
+      transition: transform 0.2s ease;
+    }
+    .resume-menu[data-open="true"] .resume-menu__caret {
+      transform: rotate(180deg);
+    }
+
+    /* Dropdown list */
+    .resume-menu__list {
+      position: absolute;
+      top: calc(100% + 0.6rem);
+      right: 0;
+      min-width: 100%;
+      background: #1a1a1a;
+      border: 1px solid #ff3258;
+      padding: 0.4rem 0;
+      list-style: none;
+      margin: 0;
+      z-index: 20;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.55);
+      animation: resumeMenuFade 0.15s ease-out;
+    }
+    .resume-menu__list a {
+      display: block;
+      padding: 0.9rem 1.6rem;
+      color: inherit;
+      text-decoration: none;
+      font-size: 1.4rem;
+      white-space: nowrap;
+      transition: background 0.18s ease, color 0.18s ease;
+    }
+    .resume-menu__list a:hover,
+    .resume-menu__list a:focus-visible {
+      background: #ff3258;
+      color: #fff;
+      outline: none;
+    }
+
+    @keyframes resumeMenuFade {
+      from { opacity: 0; transform: translateY(-4px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+  </style>
 </head>
 
 <body>
@@ -42,7 +114,7 @@
         <h1 class="heading-primary">
           <span>Pavan Faldu</span>
         </h1>
-        <p> Flutter • WebRTC • MediaSoup • ML — Crafting performant apps across platforms.</p>
+        <p> SDE II @ VideoSDK.live • Flutter • React Native • React • WebRTC • mediasoup — Shipping production SDKs across every platform.</p>
         <a href="#contact" class="btn btn--pink">Get in touch</a>
       </div>
     </div>
@@ -54,6 +126,56 @@
       <div class="row">
         <h2>My Work</h2>
         <div class="work__boxes">
+
+          <!-- Project: Agent Starter Apps (React + React Native) -->
+          <div class="work__box">
+            <div class="work__text">
+              <h3>Agent Starter Apps — React &amp; React Native</h3>
+              <p>
+                Two open-source reference implementations of <strong>LLM agent + real-time video</strong> integration with VideoSDK — a React web app and a React Native mobile app. Same feature set, two codebases, consistent API behaviour. Used by developers building agent-based real-time communication products.
+              </p>
+              <ul class="work__list">
+                <li>React</li>
+                <li>React Native</li>
+                <li>VideoSDK</li>
+                <li>LLM Agents</li>
+                <li>WebRTC</li>
+              </ul>
+              <div class="work__links">
+                <a href="https://github.com/videosdk-live/agent-starter-app-react" class="link__text" target="_blank">React repo <span>&rarr;</span></a>
+                <a href="https://github.com/videosdk-live/agent-starter-app-react-native" class="link__text" target="_blank">React Native repo <span>&rarr;</span></a>
+                <a href="https://github.com/videosdk-live/agent-starter-app-react" target="_blank"><img src="./images/github.svg" class="work__code" alt="GitHub"></a>
+              </div>
+            </div>
+            <div class="work__image-box">
+              <img src="./images/agent-starter.jpg" class="work__image" alt="Agent Starter Apps — React &amp; React Native" />
+            </div>
+          </div>
+
+          <!-- Project: VideoSDK React SDK Example -->
+          <div class="work__box work__box--reverse work__box--alt">
+            <div class="work__text">
+              <h3>VideoSDK React SDK Example</h3>
+              <p>
+                Reference React web app for the VideoSDK React SDK — <strong>full meeting stack</strong> with pre-call device / network check, waiting lobby, participant + presenter views, in-meeting chat, whiteboard, file sharing, image capture, screen share, recording, RTMP livestream, real-time transcription, and host controls (mute-all / remove participant). Also ships the <strong>virtual background &amp; blur</strong> integration powered by the MediaPipe + WebGL2 pipeline I authored.
+              </p>
+              <ul class="work__list">
+                <li>React</li>
+                <li>VideoSDK React SDK</li>
+                <li>WebRTC</li>
+                <li>mediasoup</li>
+                <li>MediaPipe · WebGL2</li>
+                <li>Recording · HLS</li>
+              </ul>
+              <div class="work__links">
+                <a href="https://github.com/videosdk-live/videosdk-rtc-react-sdk-example" class="link__text link__text--reverse" target="_blank">View on GitHub <span>&rarr;</span></a>
+                <a href="https://github.com/videosdk-live/videosdk-rtc-react-sdk-example" target="_blank"><img src="./images/github.svg" class="work__code" alt="GitHub"></a>
+              </div>
+            </div>
+            <div class="work__image-box">
+              <img src="./images/react-sdk-example.png" class="work__image" alt="VideoSDK React SDK Example — Participant View" />
+            </div>
+          </div>
 
           <!-- Project 1: Cotton Guard -->
           <div class="work__box">
@@ -81,19 +203,21 @@
           <!-- Project 2: PiP Mode App -->
           <div class="work__box work__box--reverse work__box--alt">
             <div class="work__text">
-              <h3>Picture-in-Picture Mode in Flutter</h3>
+              <h3>Picture-in-Picture — React, Flutter, React Native &amp; Android</h3>
               <p>
-                Implemented PiP mode using VideoSDK for video calls. Converted WebRTC video frames into AVPlayer-compatible buffers on iOS and handled native Android PiP via platform channels.
+                PiP mode for live video calls across <strong>four platforms from a single feature spec</strong>: browser Document PiP on React (Web), platform channels on Android (<code>enterPictureInPictureMode()</code>), AVPlayer frame conversion on iOS. Shipped as part of the official React, Flutter, React Native, and Android SDKs — including full lifecycle handling and multi-stream state management.
               </p>
               <ul class="work__list">
+                <li>React (Document PiP)</li>
                 <li>Flutter</li>
+                <li>React Native</li>
                 <li>VideoSDK</li>
                 <li>WebRTC</li>
                 <li>AVPlayer / Android PiP</li>
               </ul>
               <div class="work__links">
-                <a href="https://docs.videosdk.live/flutter/guide/video-and-audio-calling-api-sdk/render-media/picture-in-picture-mode" class="link__text link__text--reverse" target="_blank">View Docs <span>&rarr;</span></a>
-                <a href="https://github.com/videosdk-live/videosdk-flutter-pip-mode-example"><img src="./images/github.svg" class="work__code" alt="GitHub"></a>
+                <a href="https://docs.videosdk.live/react/guide/video-and-audio-calling-api-sdk/render-media/picture-in-picture" class="link__text link__text--reverse" target="_blank">React Docs <span>&rarr;</span></a>
+                <a href="https://docs.videosdk.live/flutter/guide/video-and-audio-calling-api-sdk/render-media/picture-in-picture-mode" class="link__text link__text--reverse" target="_blank">Flutter Docs <span>&rarr;</span></a>
               </div>
             </div>
             <div class="work__image-box">
@@ -186,17 +310,20 @@
         <div class="experience__box">
           <div class="experience__header">
             <img src="./images/videosdk-logo.jpeg" alt="VideoSDK Logo" class="experience__logo" />
-            <h3>VideoSDK.live</h3>
+            <h3>VideoSDK.live <span style="font-weight: 400; opacity: 0.75;">(Zujo)</span></h3>
           </div>
-          <p class="experience__meta">SDK Intern • On-site • Dec 2024 – Present</p>
+          <p class="experience__meta"><strong>Software Development Engineer II</strong> • On-site • May 2026 – Present<br/>
+            <span style="opacity: 0.75;">SDE I • Jun 2025 – May 2026 &nbsp;·&nbsp; SDE Intern • Dec 2024 – Jun 2025</span></p>
           <ul class="experience__list">
-            <li>Built real-time communication features using Flutter SDK across Android, iOS, and Web.</li>
-            <li>Developed and documented core features like Call Trigger, E2EE, PiP mode, and image capture/upload.</li>
-            <li>Implemented quickstart templates using BLoC and Riverpod for Flutter SDK onboarding.</li>
-            <li>Enhanced the internal WebRTC fork for the virtual background and native MediaSoup logic.</li>
-            <li>Resolved multi-stream issues in Flutter SDK and contributed to advanced stream control (pause/resume).</li>
-            <li>Maintained and published the Flutter SDK on pub.dev, improving score from 105 → 160.</li>
-            <li>Implemented Picture-in-Picture mode for both Flutter and Android SDKs.</li>
+            <li><strong>Sole maintainer of 4 production WebRTC SDKs</strong> — <a href="https://pub.dev/packages/videosdk" target="_blank">Flutter</a> (136 likes, 1.75k downloads), <a href="https://www.npmjs.com/package/@videosdk.live/react-native-sdk" target="_blank">React Native</a>, <a href="https://www.npmjs.com/package/@videosdk.live/react-sdk" target="_blank">React</a>, and <a href="https://www.npmjs.com/package/@videosdk.live/js-sdk" target="_blank">JS</a> (5,088+ downloads).</li>
+            <li><strong>React Native SDK state-layer rewrite</strong> with react-tracked — Proxy-based property-level reactivity so components only re-render on fields they consume, eliminating cascade re-renders across every SDK hook.</li>
+            <li><strong>Standalone PubSub transport</strong> (FastWS: WebSocket + Protobuf) — scaled throughput <strong>40–50× from ~2–3k msg/s to 100–120k msg/s on Web/JS</strong> and <strong>50–80k on React Native</strong>. Web Worker on JS/React; NativeModules (Kotlin/OkHttp + Swift/URLSession) on RN with 16ms batch coalescing.</li>
+            <li>Shipped <strong>E2EE</strong> via WebRTC insertable-streams FrameCryptor, ReplayKit iOS screen sharing, image capture, and <strong>mediasoup simulcast (VP8/VP9) &amp; SVC (AV1/H.264-KSVC)</strong> stream control across all SDKs.</li>
+            <li><strong>PiP mode</strong> across React (Web), Flutter, React Native, and Android — <a href="https://docs.videosdk.live/react/guide/video-and-audio-calling-api-sdk/render-media/picture-in-picture" target="_blank">React docs</a> · <a href="https://docs.videosdk.live/flutter/guide/video-and-audio-calling-api-sdk/render-media/picture-in-picture-mode" target="_blank">Flutter docs</a>.</li>
+            <li>Published <strong>3 npm packages</strong> — <a href="https://www.npmjs.com/package/@videosdk.live/expo-ios-screen-share" target="_blank">expo-ios-screen-share</a>, <a href="https://www.npmjs.com/package/@videosdk.live/expo-config-plugin" target="_blank">expo-config-plugin</a>, and <a href="https://www.npmjs.com/package/@videosdk.live/videosdk-virtual-background-web" target="_blank">videosdk-virtual-background-web</a> (MediaPipe Tasks-Vision + WebGL2 pipeline).</li>
+            <li>Built CI/CD pipeline for <strong>auto-generated TypeDoc API references</strong> — <a href="https://docs.videosdk.live/react-sdk-reference/" target="_blank">React</a> · <a href="https://docs.videosdk.live/react-native-sdk-reference/" target="_blank">React Native</a> · <a href="https://docs.videosdk.live/js-sdk-reference/" target="_blank">JS</a>; docs auto-publish on every SDK release.</li>
+            <li>Authored two open-source <strong>Agent Starter Apps</strong> (<a href="https://github.com/videosdk-live/agent-starter-app-react" target="_blank">React</a> + <a href="https://github.com/videosdk-live/agent-starter-app-react-native" target="_blank">React Native</a>) — LLM agent + real-time video reference implementations.</li>
+            <li>Built cross-platform <strong>call trigger app</strong> (PushKit + CallKeep on iOS, FCM on Android) with deep-link auto-join.</li>
           </ul>
         </div>
 
@@ -259,10 +386,23 @@
           <div class="about__text">
             <!-- Replace the below paragraph with info about yourself -->
             <p>
-              I'm a Flutter Developer with hands-on experience in building cross-platform mobile apps using Flutter and Dart. I've worked on real-time communication, video sharing, and streaming apps with a focus on clean UI and performance. I also have some experience with React Native and native Android development. Skilled in REST API integration, state management (GetX, Riverpod), Git, and Figma. I enjoy collaborating in remote teams and continuously improving my skills.
+              <strong>SDE II @ VideoSDK.live</strong> — cross-platform WebRTC SDK engineer shipping Flutter, React Native, React, and JavaScript SDKs.
             </p>
-            <!-- Provide a link to your resume -->
-            <a href="./Pavan_Resume.pdf" class="btn" target="_blank" rel="noopener noreferrer">My Resume</a>
+
+            <!-- Resume split-button (main opens default, caret opens variant menu) -->
+            <div class="resume-menu">
+              <div class="resume-menu__group">
+                <a href="./Pavan_Faldu_SDE.pdf" class="btn resume-menu__main" target="_blank" rel="noopener noreferrer">View Resume</a>
+                <button type="button" class="btn resume-menu__caret-btn" aria-expanded="false" aria-haspopup="menu" aria-label="Choose resume version">
+                  <span class="resume-menu__caret" aria-hidden="true">&#9662;</span>
+                </button>
+              </div>
+              <ul class="resume-menu__list" role="menu" hidden>
+                <li role="none"><a role="menuitem" href="./Pavan_Faldu_SDE.pdf" target="_blank" rel="noopener noreferrer">Cross-Platform</a></li>
+                <li role="none"><a role="menuitem" href="./Pavan_Faldu_RN.pdf" target="_blank" rel="noopener noreferrer">React Native</a></li>
+                <li role="none"><a role="menuitem" href="./Pavan_Faldu_Flutter.pdf" target="_blank" rel="noopener noreferrer">Flutter</a></li>
+              </ul>
+            </div>
           </div>
 
           <div class="about__photo-container">

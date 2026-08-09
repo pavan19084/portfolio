@@ -142,3 +142,37 @@ document.addEventListener('click', (e) => {
         navItems.classList.remove('active');
     }
 });
+
+// Resume split-button dropdown — caret toggles menu; main button is a plain link
+const resumeMenu = document.querySelector('.resume-menu');
+if (resumeMenu) {
+    const trigger = resumeMenu.querySelector('.resume-menu__caret-btn');
+    const list = resumeMenu.querySelector('.resume-menu__list');
+
+    const closeMenu = () => {
+        resumeMenu.setAttribute('data-open', 'false');
+        trigger.setAttribute('aria-expanded', 'false');
+        list.hidden = true;
+    };
+    const openMenu = () => {
+        resumeMenu.setAttribute('data-open', 'true');
+        trigger.setAttribute('aria-expanded', 'true');
+        list.hidden = false;
+    };
+
+    trigger.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const isOpen = trigger.getAttribute('aria-expanded') === 'true';
+        isOpen ? closeMenu() : openMenu();
+    });
+
+    list.addEventListener('click', () => setTimeout(closeMenu, 120));
+
+    document.addEventListener('click', (e) => {
+        if (!resumeMenu.contains(e.target)) closeMenu();
+    });
+
+    document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') closeMenu();
+    });
+}
