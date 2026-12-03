@@ -1,24 +1,22 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" role="img" aria-label="Rusty Factory pipeline: intake, blueprint, builders, review, device QA, pull request">
-  <rect width="800" height="500" fill="#14161a"/>
-  <text x="40" y="60" fill="#f2f0ea" font-family="Helvetica,Arial,sans-serif" font-size="30" font-weight="700">Rusty Factory</text>
-  <text x="40" y="92" fill="#9a978f" font-family="Helvetica,Arial,sans-serif" font-size="17">19 agents · 21 commands · 9 hooks · 6+ repos</text>
-  <g font-family="Helvetica,Arial,sans-serif" font-size="16" fill="#f2f0ea" text-anchor="middle">
-    <g stroke="#3a3e46" stroke-width="2" fill="#1f2228">
-      <rect x="40" y="150" width="150" height="60" rx="8"/><rect x="230" y="150" width="150" height="60" rx="8"/>
-      <rect x="40" y="260" width="130" height="50" rx="8"/><rect x="185" y="260" width="130" height="50" rx="8"/>
-      <rect x="330" y="260" width="130" height="50" rx="8"/><rect x="475" y="260" width="130" height="50" rx="8"/>
-      <rect x="620" y="260" width="140" height="50" rx="8"/>
-      <rect x="40" y="370" width="150" height="60" rx="8"/><rect x="230" y="370" width="170" height="60" rx="8"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 440" role="img" aria-label="Rusty Factory pipeline">
+  <rect width="800" height="440" fill="#f8fafb"/>
+  <g font-family="Helvetica,Arial,sans-serif" font-size="17" fill="#17212b" text-anchor="middle">
+    <g stroke="#17212b" stroke-width="1.5" fill="#e8ecef">
+      <rect x="40" y="40" width="170" height="60" rx="4"/><rect x="250" y="40" width="170" height="60" rx="4"/>
+      <rect x="40" y="190" width="130" height="54" rx="4"/><rect x="187" y="190" width="130" height="54" rx="4"/>
+      <rect x="334" y="190" width="130" height="54" rx="4"/><rect x="481" y="190" width="130" height="54" rx="4"/>
+      <rect x="628" y="190" width="132" height="54" rx="4"/>
+      <rect x="40" y="340" width="150" height="60" rx="4"/><rect x="230" y="340" width="190" height="60" rx="4"/>
     </g>
-    <rect x="440" y="370" width="320" height="60" rx="8" fill="#ff3258"/>
-    <text x="115" y="186" stroke="none">Issue intake</text><text x="305" y="186">Blueprint</text>
-    <text x="105" y="291">Core</text><text x="250" y="291">Android</text><text x="395" y="291">iOS</text>
-    <text x="540" y="291">React Native</text><text x="690" y="291">Flutter</text>
-    <text x="115" y="406">Review</text><text x="315" y="406">QA on real phones</text>
-    <text x="600" y="406" font-weight="700">PR on human approval</text>
+    <rect x="460" y="340" width="300" height="60" rx="4" fill="#1746d1"/>
+    <text x="125" y="76">Issue intake</text><text x="335" y="76">Blueprint</text>
+    <text x="105" y="223">Core</text><text x="252" y="223">Android</text><text x="399" y="223">iOS</text>
+    <text x="546" y="223">React Native</text><text x="694" y="223">Flutter</text>
+    <text x="115" y="376">Review</text><text x="325" y="376">QA on real phones</text>
+    <text x="610" y="376" fill="#ffffff" font-weight="700">PR on human approval</text>
   </g>
-  <g stroke="#6b6f78" stroke-width="2" fill="none">
-    <path d="M190 180h40M305 210v25M105 235h585M105 235v25M250 235v25M395 235v25M540 235v25M690 235v25M400 310v30M115 340h285M115 340v30M190 400h40M400 400h40"/>
+  <text x="40" y="134" fill="#55626e" font-family="Helvetica,Arial,sans-serif" font-size="14">One builder agent per repository</text>
+  <g stroke="#17212b" stroke-width="1.5" fill="none">
+    <path d="M210 70h40M335 100v45M105 145h589M105 145v45M252 145v45M399 145v45M546 145v45M694 145v45M105 244v40M252 244v40M399 244v40M546 244v40M694 244v40M105 284h589M115 284v56M190 370h40M420 370h40"/>
   </g>
-  <text x="40" y="246" fill="#9a978f" font-family="Helvetica,Arial,sans-serif" font-size="13">one builder agent per repo</text>
 </svg>
