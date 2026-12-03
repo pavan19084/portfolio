@@ -1,178 +1,126 @@
-/* -----------------------------------------
-  Have focus outline only for keyboard users 
- ---------------------------------------- */
+// Throughput trace in the hero: draws once on load, then stays put.
+(function () {
+  const canvas = document.getElementById('trace');
+  if (!canvas) return;
+  const ctx = canvas.getContext('2d');
+  const css = getComputedStyle(document.documentElement);
+  const colors = {
+    before: css.getPropertyValue('--amber').trim(),
+    after: css.getPropertyValue('--blue').trim(),
+    grid: css.getPropertyValue('--line').trim(),
+    ink: css.getPropertyValue('--ink').trim(),
+  };
+  const MAX = 120;      // thousand messages per second at the top of the plot
+  const SWITCH = 0.3;   // where along the x axis the new transport takes over
+  const N = 240;
 
-const handleFirstTab = (e) => {
-  if(e.key === 'Tab') {
-    document.body.classList.add('user-is-tabbing')
-
-    window.removeEventListener('keydown', handleFirstTab)
-    window.addEventListener('mousedown', handleMouseDownOnce)
+  // Fixed pseudo-random noise so the line is the same on every visit.
+  let seed = 7;
+  const rand = () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
+  const points = [];
+  for (let i = 0; i < N; i++) {
+    const x = i / (N - 1);
+    let y;
+    if (x < SWITCH) y = 2.5 + (rand() - 0.5) * 1;
+    else {
+      const ramp = Math.min(1, (x - SWITCH) / 0.12);
+      y = 2.5 + (108 - 2.5) * (1 - Math.pow(1 - ramp, 3)) + (rand() - 0.5) * 16 * ramp;
+    }
+    points.push([x, Math.min(MAX, y)]);
   }
-}
 
-const handleMouseDownOnce = () => {
-  document.body.classList.remove('user-is-tabbing')
+  function draw(progress) {
+    const dpr = window.devicePixelRatio || 1;
+    const w = canvas.clientWidth, h = canvas.clientHeight;
+    if (canvas.width !== w * dpr || canvas.height !== h * dpr) {
+      canvas.width = w * dpr;
+      canvas.height = h * dpr;
+    }
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    ctx.clearRect(0, 0, w, h);
 
-  window.removeEventListener('mousedown', handleMouseDownOnce)
-  window.addEventListener('keydown', handleFirstTab)
-}
+    ctx.strokeStyle = colors.grid;
+    ctx.lineWidth = 1;
+    for (const frac of [0, 1 / 3, 2 / 3]) {
+      ctx.beginPath();
+      ctx.moveTo(0, frac * h + 0.5);
+      ctx.lineTo(w, frac * h + 0.5);
+      ctx.stroke();
+    }
 
-window.addEventListener('keydown', handleFirstTab)
+    const px = (p) => [p[0] * w, h - (p[1] / MAX) * h];
+    const last = Math.max(1, Math.floor(progress * (N - 1)));
+    const line = (from, to, color) => {
+      if (to <= from) return;
+      ctx.beginPath();
+      ctx.strokeStyle = color;
+      ctx.lineWidth = 2.5;
+      ctx.lineJoin = 'round';
+      for (let i = from; i <= to; i++) {
+        const [x, y] = px(points[i]);
+        if (i === from) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+      }
+      ctx.stroke();
+    };
+    const switchIndex = Math.floor(SWITCH * (N - 1));
+    line(0, Math.min(last, switchIndex), colors.before);
+    line(switchIndex, last, colors.after);
 
-// Back to top button functionality
-const backToTopButton = document.querySelector(".back-to-top");
-let isBackToTopRendered = false;
-
-let alterStyles = (isBackToTopRendered) => {
-  if (backToTopButton) {
-    backToTopButton.style.visibility = isBackToTopRendered ? "visible" : "hidden";
-    backToTopButton.style.opacity = isBackToTopRendered ? 1 : 0;
-    backToTopButton.style.transform = isBackToTopRendered ? "scale(1)" : "scale(0)";
+    if (progress >= SWITCH) {
+      ctx.strokeStyle = colors.ink;
+      ctx.lineWidth = 1;
+      ctx.setLineDash([4, 4]);
+      ctx.beginPath();
+      ctx.moveTo(SWITCH * w + 0.5, 0);
+      ctx.lineTo(SWITCH * w + 0.5, h);
+      ctx.stroke();
+      ctx.setLineDash([]);
+    }
   }
-};
 
-window.addEventListener("scroll", () => {
-  if (window.scrollY > 700) {
-    isBackToTopRendered = true;
-    alterStyles(isBackToTopRendered);
+  let progress = 0;
+  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (reduced) {
+    progress = 1;
+    draw(1);
   } else {
-    isBackToTopRendered = false;
-    alterStyles(isBackToTopRendered);
+    const start = performance.now();
+    const DURATION = 2600;
+    const step = (now) => {
+      progress = Math.min(1, (now - start) / DURATION);
+      draw(progress);
+      if (progress < 1) requestAnimationFrame(step);
+    };
+    requestAnimationFrame(step);
   }
-});
+  window.addEventListener('resize', () => draw(progress));
+})();
 
-// Typing animation for header text
-const headerText = document.querySelector('.header__text p');
-const text = headerText.textContent;
-headerText.textContent = '';
-
-let i = 0;
-function typeWriter() {
-    if (i < text.length) {
-        headerText.textContent += text.charAt(i);
-        i++;
-        setTimeout(typeWriter, 50);
+// Resume split button: the caret opens a menu of resume versions.
+(function () {
+  const menu = document.querySelector('.resume-menu');
+  if (!menu) return;
+  const trigger = menu.querySelector('.resume-menu__caret-btn');
+  const list = menu.querySelector('.resume-menu__list');
+  const setOpen = (open) => {
+    menu.setAttribute('data-open', String(open));
+    trigger.setAttribute('aria-expanded', String(open));
+    list.hidden = !open;
+  };
+  setOpen(false);
+  trigger.addEventListener('click', (e) => {
+    e.stopPropagation();
+    const open = trigger.getAttribute('aria-expanded') !== 'true';
+    setOpen(open);
+    if (open) list.querySelector('a').focus();
+  });
+  document.addEventListener('click', (e) => {
+    if (!menu.contains(e.target)) setOpen(false);
+  });
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && trigger.getAttribute('aria-expanded') === 'true') {
+      setOpen(false);
+      trigger.focus();
     }
-}
-
-// Start typing animation when page loads
-window.addEventListener('load', typeWriter);
-
-// Scroll animations
-const observerOptions = {
-    root: null,
-    rootMargin: '0px',
-    threshold: 0.1
-};
-
-const observer = new IntersectionObserver((entries) => {
-    entries.forEach(entry => {
-        if (entry.isIntersecting) {
-            entry.target.classList.add('visible');
-        }
-    });
-}, observerOptions);
-
-// Add fade-in class to elements and observe them
-document.querySelectorAll('.work__box, .experience__box, .about__content, .contact__info').forEach(element => {
-    element.classList.add('fade-in');
-    observer.observe(element);
-});
-
-// Smooth scroll for navigation links
-document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-    anchor.addEventListener('click', function (e) {
-        e.preventDefault();
-        const target = document.querySelector(this.getAttribute('href'));
-        if (target) {
-            target.scrollIntoView({
-                behavior: 'smooth',
-                block: 'start'
-            });
-        }
-    });
-});
-
-// Mobile navigation toggle
-const nav = document.querySelector('.nav');
-let lastScroll = 0;
-
-window.addEventListener('scroll', () => {
-    const currentScroll = window.pageYOffset;
-    
-    if (currentScroll <= 0) {
-        nav.classList.remove('scroll-up');
-        return;
-    }
-    
-    if (currentScroll > lastScroll && !nav.classList.contains('scroll-down')) {
-        // Scroll down
-        nav.classList.remove('scroll-up');
-        nav.classList.add('scroll-down');
-    } else if (currentScroll < lastScroll && nav.classList.contains('scroll-down')) {
-        // Scroll up
-        nav.classList.remove('scroll-down');
-        nav.classList.add('scroll-up');
-    }
-    lastScroll = currentScroll;
-});
-
-// Mobile menu toggle
-const menuToggle = document.querySelector('.menu-toggle');
-const navItems = document.querySelector('.nav__items');
-
-menuToggle.addEventListener('click', () => {
-    menuToggle.classList.toggle('active');
-    navItems.classList.toggle('active');
-});
-
-// Close mobile menu when clicking a link
-document.querySelectorAll('.nav__link').forEach(link => {
-    link.addEventListener('click', () => {
-        menuToggle.classList.remove('active');
-        navItems.classList.remove('active');
-    });
-});
-
-// Close mobile menu when clicking outside
-document.addEventListener('click', (e) => {
-    if (!navItems.contains(e.target) && !menuToggle.contains(e.target)) {
-        menuToggle.classList.remove('active');
-        navItems.classList.remove('active');
-    }
-});
-
-// Resume split-button dropdown — caret toggles menu; main button is a plain link
-const resumeMenu = document.querySelector('.resume-menu');
-if (resumeMenu) {
-    const trigger = resumeMenu.querySelector('.resume-menu__caret-btn');
-    const list = resumeMenu.querySelector('.resume-menu__list');
-
-    const closeMenu = () => {
-        resumeMenu.setAttribute('data-open', 'false');
-        trigger.setAttribute('aria-expanded', 'false');
-        list.hidden = true;
-    };
-    const openMenu = () => {
-        resumeMenu.setAttribute('data-open', 'true');
-        trigger.setAttribute('aria-expanded', 'true');
-        list.hidden = false;
-    };
-
-    trigger.addEventListener('click', (e) => {
-        e.stopPropagation();
-        const isOpen = trigger.getAttribute('aria-expanded') === 'true';
-        isOpen ? closeMenu() : openMenu();
-    });
-
-    list.addEventListener('click', () => setTimeout(closeMenu, 120));
-
-    document.addEventListener('click', (e) => {
-        if (!resumeMenu.contains(e.target)) closeMenu();
-    });
-
-    document.addEventListener('keydown', (e) => {
-        if (e.key === 'Escape') closeMenu();
-    });
-}
+  });
+})();
